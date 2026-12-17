@@ -25,7 +25,7 @@ Detailed reference docs live in `.claude/skills/`. Load the relevant one for con
 - **Storage**: GCP Cloud Storage
 - **Backend**: FastAPI on Cloud Run
 - **Frontend**: React 19 + Vite + React Router 7 (plain CSS with design tokens)
-- **Deployment**: Render (render.yaml blueprint, `prod` branch)
+- **Deployment**: None. Shut down on 2026-12-17 (was Render via render.yaml blueprint, `prod` branch)
 
 ## Architecture
 
@@ -48,6 +48,9 @@ Reddit (PRAW) → Postgres (raw posts)
 
 ## Deployment
 
+- **Status: not deployed.** The Render services were shut down on 2026-12-17. The code, `render.yaml` and the CI deploy jobs are kept so it can be redeployed. Don't assume `fg-web.onrender.com` or `fg-api.onrender.com` are live
+- **CI deploys are off**: `deploy-api` and `deploy-web` in `.github/workflows/ci.yml` only run when the repo variable `DEPLOY_ENABLED` is `'true'`
+- The details below describe the setup as it was, for redeploying
 - **Render** via `render.yaml` at repo root, watching `prod` branch
 - **Services**: `fg-api` (FastAPI/Docker), `fg-web` (React/nginx/Docker), `fg-db` (Postgres 16)
 - **Deploy flow**: merge to `main` → merge `main` into `prod` → push `prod` → Render auto-deploys
@@ -65,6 +68,7 @@ Reddit (PRAW) → Postgres (raw posts)
 | 2026-03-15 | Dark glassmorphism theme for entire app | Align all pages with the modern landing/onboarding design language |
 | 2026-03-16 | Light mode with warm taupe palette + toggle | User requested warm minimal aesthetic alternative to dark theme |
 | 2026-03-15 | No `backdrop-filter` on `.response-card` | Results pages can render many cards; stacked blur is GPU-intensive with negligible visual benefit |
+| 2026-12-17 | Shut down the hosted deployment, keep the code | Owner no longer wants it running; configs kept so it can be redeployed |
 
 ## Git Workflow
 

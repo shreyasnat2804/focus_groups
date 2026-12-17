@@ -1,3 +1,6 @@
+# Not deployed: the Render services (fg-web, fg-api, fg-db) were shut down on 2026-12-17.
+# This Blueprint is kept so the app can be redeployed: create a new Blueprint from it in Render.
+
 databases:
   - name: fg-db
     plan: free

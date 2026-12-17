@@ -35,7 +35,7 @@ Van Westendorp PSM + Gabor-Granger → Pricing Recommendations
 | Embeddings | sentence-transformers (all-MiniLM-L6-v2) |
 | Generation | Anthropic Claude API |
 | Scraping | PRAW |
-| Deploy | GCP Cloud Run, Cloud SQL, Cloud Storage |
+| Deploy | Not currently deployed (Render Blueprint kept in `render.yaml`) |
 
 ## Setup
 
@@ -60,6 +60,13 @@ uvicorn focus_groups.api:app --reload --port 8000
 # Frontend (separate terminal)
 cd frontend && npm install && npm run dev
 ```
+
+## Deployment
+
+The hosted app was shut down on 2026-12-17. The code and deploy configs are kept:
+
+- `render.yaml`: Render Blueprint for `fg-web`, `fg-api` and `fg-db`. To redeploy, create a new Blueprint from it in Render.
+- `.github/workflows/ci.yml`: Cloud Run deploy jobs, which only run when the repo variable `DEPLOY_ENABLED` is `true`.
 
 ## Testing
 
