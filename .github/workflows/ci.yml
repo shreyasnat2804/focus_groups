@@ -58,7 +58,9 @@ jobs:
   deploy-api:
     needs: test
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    # Deploys are off: the project was taken down on 2026-12-17.
+    # To deploy again, set the repo variable DEPLOY_ENABLED to 'true'.
+    if: vars.DEPLOY_ENABLED == 'true' && github.ref == 'refs/heads/main' && github.event_name == 'push'
     permissions:
       contents: read
       id-token: write
@@ -91,7 +93,9 @@ jobs:
   deploy-web:
     needs: test
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    # Deploys are off: the project was taken down on 2026-12-17.
+    # To deploy again, set the repo variable DEPLOY_ENABLED to 'true'.
+    if: vars.DEPLOY_ENABLED == 'true' && github.ref == 'refs/heads/main' && github.event_name == 'push'
     permissions:
       contents: read
       id-token: write
